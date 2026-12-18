@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SaaS TCO Quick Estimator — SaaSTCO</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <img src="icons/icon32.png" alt="SaaSTCO" class="brand-icon" />
+          <div>
+            <h1>SaaS TCO Quick Estimator</h1>
+            <p class="subtitle">Seats + AI Add-ons + SSO Tax · Zero permissions</p>
+          </div>
+        </div>
+        <div class="tabs" role="tablist">
+          <button id="bill-annual" class="tab active" role="tab" aria-selected="true" type="button">
+            Annual
+          </button>
+          <button id="bill-monthly" class="tab" role="tab" aria-selected="false" type="button">
+            Monthly
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <div class="seats-card">
+          <div class="seats-row">
+            <label for="seats-input" class="seats-label">Active Team Headcount</label>
+            <div class="seats-input-wrap">
+              <input id="seats-input" type="number" min="1" max="500" step="1" value="15" />
+              <span class="unit">seats</span>
+            </div>
+          </div>
+          <input id="seats-range" type="range" min="1" max="100" step="1" value="15" />
+          <div class="presets">
+            <button type="button" class="pill" data-seats="6">6 (Bucket Trap)</button>
+            <button type="button" class="pill" data-seats="15">15 (Seed)</button>
+            <button type="button" class="pill" data-seats="35">35 (Series A)</button>
+            <button type="button" class="pill" data-seats="75">75 (Scale)</button>
+          </div>
+        </div>
+
+        <div class="toggles">
+          <label class="toggle">
+            <input id="toggle-ai" type="checkbox" checked />
+            <span>AI Add-ons</span>
+          </label>
+          <label class="toggle">
+            <input id="toggle-sso" type="checkbox" checked />
+            <span>SAML SSO Tax</span>
+          </label>
+          <label class="toggle">
+            <input id="toggle-hidden" type="checkbox" checked />
+            <span>Telecom / Onboarding</span>
+          </label>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi highlight">
+            <span class="kpi-label">True Year-1 Annual TCO</span>
+            <strong id="kpi-total" class="kpi-value">$0</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Real Cost / Seat / Mo</span>
+            <strong id="kpi-per-seat" class="kpi-value">$0.00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Sticker Seat Price / Yr</span>
+            <strong id="kpi-sticker" class="kpi-value muted">$0</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Hidden Uplift vs Sticker</span>
+            <strong id="kpi-uplift" class="kpi-value warn">+0%</strong>
+          </div>
+        </div>
+
+        <div class="bar-block">
+          <div class="bar-track" aria-label="Cost breakdown">
+            <div id="bar-base" class="bar-seg seg-base"></div>
+            <div id="bar-ai" class="bar-seg seg-ai"></div>
+            <div id="bar-sso" class="bar-seg seg-sso"></div>
+            <div id="bar-hidden" class="bar-seg seg-hidden"></div>
+          </div>
+          <div class="legend">
+            <span><i class="dot seg-base"></i>Base <strong id="leg-base">$0</strong></span>
+            <span><i class="dot seg-ai"></i>AI <strong id="leg-ai">$0</strong></span>
+            <span><i class="dot seg-sso"></i>SSO <strong id="leg-sso">$0</strong></span>
+            <span><i class="dot seg-hidden"></i>Fees <strong id="leg-hidden">$0</strong></span>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2>Select Tools in Your Stack</h2>
+          <span id="stack-meta" class="meta">0 selected</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tool</th>
+                <th class="num">Sticker / Yr</th>
+                <th class="num">True Yr-1</th>
+                <th class="num">Uplift</th>
+              </tr>
+            </thead>
+            <tbody id="tools-body"></tbody>
+          </table>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <a
+          class="cta-btn"
+          href="https://saastco.com/?utm_source=chrome_ext&utm_medium=extension&utm_campaign=tco_calc"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Full 26-Vendor TCO Benchmarks on SaaSTCO.com ↗
+        </a>
+        <div class="footer-links">
+          <a href="https://saastco.com/crm?utm_source=chrome_ext&utm_medium=extension" target="_blank" rel="noopener noreferrer">CRM TCO</a>
+          <span>·</span>
+          <a href="https://saastco.com/voip?utm_source=chrome_ext&utm_medium=extension" target="_blank" rel="noopener noreferrer">VoIP Taxes</a>
+          <span>·</span>
+          <a href="https://saastco.com/privacy" target="_blank" rel="noopener noreferrer">Privacy</a>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
